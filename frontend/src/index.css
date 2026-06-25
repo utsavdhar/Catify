@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-light: #fef3c7;
+  --color-brand-primary: #25A2BE;
+  --color-brand-dark: #14768C;
+  --font-sans: "Inter", sans-serif;
+}
+
+/* 1. This tells Tailwind to enable dark mode based on the .dark class */
+@variant dark (&:where(.dark, .dark *));
+
+/* 2. Base styles with smooth transitions */
+@layer base {
+  html {
+    /* Critical: Ensures the notch "ears" match the background even when bouncing */
+    background-color: #FDF8EC; 
+    height: 100%;
+  }
+
+  .dark html {
+    background-color: #020617; /* Matches Slate 950 */
+  }
+
+  html, body {
+    max-width: 100vw;
+    overflow-x: hidden;
+    /* Important for iOS 14+ PWA stability */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-[#FDF8EC] text-[#111827] transition-colors duration-300;
+    min-height: 100vh;
+    -webkit-text-size-adjust: 100%;
+    /* Standardizes font rendering across modern screens */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .dark body {
+    @apply bg-slate-950 text-slate-50;
+  }
+}
+
+/* 3. Global scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 dark:bg-slate-700 rounded-full hover:bg-brand-primary transition-colors;
+}
+
+/* 4. Fix for iOS "Overscroll" */
+/* Prevents the background color from changing to white when pulling down at the top */
+@supports (padding: env(safe-area-inset-top)) {
+  body {
+    min-height: calc(100vh + env(safe-area-inset-top));
+  }
+}
